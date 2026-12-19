@@ -1,0 +1,26 @@
+{
+  "name": "chowkidar",
+  "version": "1.0.0",
+  "description": "Overnight AI agent crew that fixes SonarQube issues with Tirion and reports honestly",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KalyaniFulpagare/chowkidar.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/KalyaniFulpagare/chowkidar/issues"
+  },
+  "homepage": "https://github.com/KalyaniFulpagare/chowkidar#readme",
+  "dependencies": {
+    "@future-agi/omega-core": "1.4.1",
+    "@future-agi/omega-memory": "1.4.1",
+    "@future-agi/omega-sdk": "1.4.1"
+  }
+}
