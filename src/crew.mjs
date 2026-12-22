@@ -107,7 +107,7 @@ function fixPrompt(item) {
   const list = item.issues.map((i) => `- line ${i.line}: ${i.rule}: ${i.message}`).join("\n");
   const retry = item.feedback ? `\nA previous attempt was rejected: ${item.feedback}\nAvoid that mistake.\n` : "";
   return `Fix these SonarQube issues in the file ${item.file} only.\n${list}\n${retry}
-Rules: only read and edit that one file. Do not run any command, test, linter or git operation; never commit or push. The crew runs the tests itself. Stop as soon as the edit is made.
+Rules: only read and edit that one file. Do not run any command, test, linter or git operation; never commit or push. The crew runs the tests itself. Shell commands always fail here. Stop as soon as the edit is made.
 Change no other file. Keep behaviour identical. Make the smallest possible edit. Do not add NOSONAR, eslint-disable or any other suppression. If an issue cannot be fixed safely, leave it and say why.`;
 }
 
@@ -120,7 +120,7 @@ async function callTirion(name, promptFile, seconds = 300) {
     "-C", q(CFG.work), "--prompt", q(`@${promptFile}`),
     "--build-provider-profile", CFG.provider, "--build-base-model", CFG.model,
     "--access", "workspace", "--reasoning-effort", "low", "--timeout", String(seconds),
-    "--max-model-requests", "12", "--no-subagents", "--no-memory-auto-save",
+    "--max-model-requests", "20", "--no-subagents", "--no-memory-auto-save",
     "--prompt-permission-mode", "fail-on-ask", "--format", "result-json", "--result-file", q(resultFile),
   ], { cwd: CFG.work, shell: true, timeoutMs: (seconds + 60) * 1000 });
   return { r, result: readJson(resultFile, null) };
@@ -135,7 +135,7 @@ async function fix(n) {
   const { r, result } = await callTirion(`${n}-${item.attempts}-${item.deferrals}`, promptFile);
   const ok = r.code === 0 && result?.outcome?.status === "completed";
   item.tirion = {
-    ok, exit: r.code, session: result?.session_id ?? null,
+    ok, exit: r.code, status: result?.outcome?.status ?? null, session: result?.session_id ?? null,
     inputTokens: result?.usage?.session?.input_tokens ?? null,
     summary: (result?.final_text || "").slice(0, 600),
     error: ok ? null : (result?.error || (result ? `outcome ${result.outcome?.status} (exit ${r.code})` : r.out.trim().slice(-600))),
@@ -149,16 +149,19 @@ async function test(n) {
   item.verdict = null;
   item.why = null;
   const reject = (why) => { item.verdict = "rejected"; item.why = why; };
-  if (!item.tirion.ok) {
+  // Tirion may commit on its own. Fold any commits back into uncommitted changes so we judge the real diff.
+  await git(CFG.work, "checkout", "-q", "-B", item.branch);
+  await git(CFG.work, "reset", "-q", item.base);
+  const changed = (await git(CFG.work, "status", "--porcelain", "--untracked-files=all"))
+    .split("\n").filter(Boolean).map((l) => l.replace(/^..?\s+/, "")).filter((f) => !f.startsWith("node_modules"));
+  // "incomplete" means Tirion ran out of steps. An edit it already made is still judged by every check below.
+  const usable = item.tirion.ok || (item.tirion.status === "incomplete" && changed.length > 0);
+  if (!usable) {
     const transient = item.tirion.exit === 75 || TRANSIENT.test(item.tirion.error);
     item.verdict = transient ? "deferred" : "rejected";
     item.why = `Tirion did not finish: ${item.tirion.error.slice(0, 300)}`;
   } else {
-    // Tirion may commit on its own. Fold any commits back into uncommitted changes so we judge the real diff.
-    await git(CFG.work, "checkout", "-q", "-B", item.branch);
-    await git(CFG.work, "reset", "-q", item.base);
-    const changed = (await git(CFG.work, "status", "--porcelain", "--untracked-files=all"))
-      .split("\n").filter(Boolean).map((l) => l.replace(/^..?\s+/, "")).filter((f) => !f.startsWith("node_modules"));
+    if (!item.tirion.ok) log(`[${n}] Tirion ran out of steps after editing; checking the edit`);
     item.diff = await git(CFG.work, "diff");
     if (changed.length === 0) reject("no change was made");
     else if (changed.length !== 1 || changed[0] !== item.file) reject(`touched files outside the task: ${changed.join(", ")}`);
@@ -206,12 +209,12 @@ async function skeptic(n) {
   await git(CFG.work, "reset", "-q", item.base);
   const unchanged = (await git(CFG.work, "diff")) === item.diff;
   item.skeptic = { verdict: verdict ?? "none", text: text.slice(0, 500), session: result?.session_id ?? null };
-  if (!unchanged) {
-    item.verdict = "rejected";
-    item.why = "Skeptic session changed files, so the result cannot be trusted";
-  } else if (verdict === "FAIL") {
+  if (verdict === "FAIL") {
     item.verdict = "rejected";
     item.why = `Skeptic: ${text.replace(/\s+/g, " ").slice(0, 300)}`;
+  } else if (!unchanged) {
+    item.verdict = "rejected";
+    item.why = "Skeptic session changed files, so the result cannot be trusted";
   } else if (verdict !== "PASS") {
     const error = result?.error || r.out.trim().slice(-300);
     item.verdict = TRANSIENT.test(error) || r.code === 75 ? "deferred" : "rejected";
