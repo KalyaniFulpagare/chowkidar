@@ -341,7 +341,8 @@ async function runWorkflow(n) {
   if (saved?.checkpoint.phase === "finished") return;
   let out;
   if (saved) {
-    log(`[${n}] RESUMING from checkpoint, already completed: [${saved.checkpoint.completedNodeIds.join(",")}]`);
+    const done = ["input", "prepare", "fix", "test", "skeptic", "deliver"].filter((s) => saved.checkpoint.completedNodeIds.includes(s));
+    log(`[${n}] RESUMING from checkpoint, already completed: [${done.join(",")}]`);
     out = await runner.resume(built.workflow, { input: "item" }, { checkpoint: saved.checkpoint, runId: saved.runId });
   } else {
     out = await runner.run(built.workflow, { input: "item" });
@@ -363,14 +364,15 @@ async function newShift() {
     scoutFile = m[1];
   }
   const scout = readJson(scoutFile);
-  log(`Scout: ${scout.total} open issues, safe=${scout.counts.safe} careful=${scout.counts.careful} reject=${scout.counts.reject}`);
+  const { safe, careful, reject } = scout.counts;
+  log(`Scout: ${Number(scout.total)} open issues, safe=${Number(safe)} careful=${Number(careful)} reject=${Number(reject)}`);
   writeJson(path.join(runDir, "scout.json"), scout);
 
   const base = await git(CFG.target, "rev-parse", CFG.baseBranch);
   await ensureWorktree(base);
   await resetWorktree(base);
   const baseline = await runTests();
-  log(`baseline on ${CFG.baseBranch}@${base.slice(0, 7)}: ${baseline.passing} passing, ${baseline.failing} failing, ${baseline.pending} pending`);
+  log(`baseline on ${CFG.baseBranch}@${base.slice(0, 7)}: ${Number(baseline.passing)} passing, ${Number(baseline.failing)} failing, ${Number(baseline.pending)} pending`);
   if (baseline.exit !== 0 || baseline.passing === 0) throw new Error(`baseline tests do not pass, refusing to start:\n${baseline.tail}`);
 
   // One work item per file, safe files first.
