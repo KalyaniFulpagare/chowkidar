@@ -40,9 +40,12 @@ function writeAtomic(file, text) {
 }
 const writeJson = (f, data) => writeAtomic(f, JSON.stringify(data, null, 2));
 
+// Never let a credential reach the log, even if a command or an API echoes one back.
+const redact = (text) => String(text).replace(/(github_pat_|gh[pousr]_|sq[pua]_|AIza|gsk_)[\w-]{10,}/g, "[redacted]");
+
 let runDir;
 function log(msg) {
-  const line = `${new Date().toISOString()} ${msg}`;
+  const line = `${new Date().toISOString()} ${redact(msg)}`;
   console.log(line);
   if (runDir) fs.appendFileSync(path.join(runDir, "shift.log"), line + "\n");
 }
@@ -55,7 +58,7 @@ function sh(cmd, args, { cwd, timeoutMs = 600000, shell = false } = {}) {
     let timedOut = false;
     const timer = setTimeout(() => {
       timedOut = true;
-      if (process.platform === "win32") spawn("taskkill", ["/pid", String(child.pid), "/t", "/f"]);
+      if (process.platform === "win32") spawn("C:\\Windows\\System32\\taskkill.exe", ["/pid", String(child.pid), "/t", "/f"]);
       else child.kill("SIGKILL");
     }, timeoutMs);
     const add = (d) => { out = (out + d).slice(-200000); };
@@ -269,8 +272,8 @@ async function deliver(n) {
 }
 
 async function openPr(item) {
-  const token = envValue("GITHUB_TOKEN") || (await sh("gh", ["auth", "token"])).out.trim();
-  if (!token || /\s/.test(token)) {
+  const token = envValue("GITHUB_TOKEN");
+  if (!token) {
     item.why = "tests passed; no GitHub token, so no pull request and no gate check";
     return;
   }

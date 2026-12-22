@@ -34,7 +34,7 @@ if (!res.ok) {
   process.exit(1);
 }
 const data = await res.json();
-if (data.total > data.issues.length) console.warn(`WARNING: only ${data.issues.length} of ${data.total} issues fetched`);
+if (data.total > data.issues.length) console.warn(`WARNING: only ${Number(data.issues.length)} of ${Number(data.total)} issues fetched`);
 
 const prefix = PROJECT_KEY + ":";
 const issues = data.issues.map((x) => {
