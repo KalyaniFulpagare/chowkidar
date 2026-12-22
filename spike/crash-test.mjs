@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { AgentWorkflowRunner, OmegaRuntime, ToolRegistry, defineWorkflow, toolStep, tool, jsonObjectSchema } from "@future-agi/omega-core";
 
-const DIR = "spike-state";
+const DIR = process.argv.find((a) => a.startsWith("--state-dir="))?.split("=")[1] || "spike-state";
 const CP_FILE = `${DIR}/checkpoint.json`;
 const LOG_FILE = `${DIR}/log.txt`;
 fs.mkdirSync(DIR, { recursive: true });
@@ -50,8 +50,19 @@ const built = defineWorkflow({
 });
 const workflow = built.workflow;
 
+const registry = new ToolRegistry();
+for (const t of built.tools) {
+  registry.register(t);
+}
+
+const runtime = new OmegaRuntime({ tools: registry });
+
+console.log("Registry get:", typeof registry.get);
+console.log("Runtime tools get:", typeof runtime.tools.get);
+console.log("Same registry:", runtime.tools === registry);
+
 const runner = new AgentWorkflowRunner({
-  runtime: new OmegaRuntime({ tools: (() => { const r = new ToolRegistry(); for (const t of built.tools) r.register(t); return r; })() }),
+  runtime,
   journal: false,
   onCheckpoint: async (checkpoint, ctx) => {
     saveAtomic(CP_FILE, { runId: ctx.workflowRunId, checkpoint });
