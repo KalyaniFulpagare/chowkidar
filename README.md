@@ -88,3 +88,7 @@ The crew runs on a free model quota, so it spreads the work out and waits betwee
 ## License
 
 MIT. See [LICENSE](LICENSE). The target project belongs to its own authors.
+ 
+## How it was built 
+ 
+Claude wrote most of the crew code. Tirion refactored the triage rules and added their tests, and inside the crew it writes every fix and reviews it in a second session. Run the tests with npm test. 
