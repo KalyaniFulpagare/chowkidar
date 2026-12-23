@@ -4,7 +4,7 @@
   "description": "Overnight AI agent crew that fixes SonarQube issues with Tirion and reports honestly",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/scout.test.mjs"
   },
   "repository": {
     "type": "git",
