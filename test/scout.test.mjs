@@ -23,10 +23,15 @@ test('test fixture: reject', () => {
 });
 
 test('safe rules', () => {
-  ['Web:S5254', 'Web:PageWithoutTitleCheck', 'javascript:S7773'].forEach(rule => {
+  ['Web:S5254', 'Web:PageWithoutTitleCheck'].forEach(rule => {
     const issue = { rule, file: 'a.js' };
     assert.strictEqual(evaluateIssue(issue).verdict, 'safe');
   });
+});
+
+test('javascript:S7773 in .github/ should be rejected', () => {
+  const issue = { rule: 'javascript:S7773', file: '.github/workflows/main.yml' };
+  assert.strictEqual(evaluateIssue(issue).verdict, 'reject');
 });
 
 test('default: careful', () => {
