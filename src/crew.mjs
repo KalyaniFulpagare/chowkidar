@@ -291,7 +291,7 @@ async function openPr(item) {
     `Skeptic (independent session ${item.skeptic?.session}): ${item.skeptic?.text}`, "",
     `Tirion fixer session: ${item.tirion.session}`,
   ].join("\n");
-  const pr = found[0] || (await api(base, token, { method: "POST", body: JSON.stringify({ title: `Chowkidar: fix ${item.file}`, head: item.branch, base: CFG.baseBranch, body, draft: true }) }));
+  const pr = found.find((p) => p.state === "open") || (await api(base, token, { method: "POST", body: JSON.stringify({ title: `Chowkidar: fix ${item.file}`, head: item.branch, base: CFG.baseBranch, body, draft: true }) }));
   item.pr = pr.html_url;
   save(item);
   log(`[${item.n}] pull request ${pr.html_url}, waiting for the SonarQube gate`);

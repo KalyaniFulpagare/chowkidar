@@ -23,6 +23,32 @@ Each file is one Omega workflow (`@future-agi/omega-core`) of tool steps:
 
 A checkpoint is written to disk after every step (temp file, then rename). If the process is killed, starting it again resumes the workflow without redoing finished steps. An interrupted step runs again from its start, so the steps are written to be safe to repeat.
 
+## Results from 22-23 December
+
+Target: a fork of mustache.js with 38 open SonarQube issues. Scout refused 25 of them.
+
+Passed tests and the SonarQube quality gate, open as draft pull requests:
+
+| PR | File | Run |
+|---|---|---|
+| [#1](https://github.com/KalyaniFulpagare/mustache.js/pull/1) | `amd.html` | short test run, before the Skeptic was added |
+| [#2](https://github.com/KalyaniFulpagare/mustache.js/pull/2) | `global-scope.html` | short test run, Skeptic rejected the first attempt |
+| [#5](https://github.com/KalyaniFulpagare/mustache.js/pull/5) | `null_string.js` | overnight run |
+| [#6](https://github.com/KalyaniFulpagare/mustache.js/pull/6) | `parse-test.js` | overnight run |
+
+Rejected in the overnight run:
+
+- `mustache.js`: the Skeptic rejected the fix.
+- `helper.js`: the fix broke the tests.
+- `falsy.js` and `falsy_array.js`: the quality gate failed and the crew closed pull requests #3 and #4.
+
+Logs and the generated report are in [docs/overnight-run](docs/overnight-run). The overnight shift started at 13:15 IST and finished at about 03:50 IST. It was restarted once, at 17:26 IST, to load a code fix, then ran unattended to the end.
+
+Two things to know when reading those logs:
+
+- The second attempts for `falsy.js` and `falsy_array.js` reused the closed pull requests, and the gate answered within seconds. That was most likely the result of the first attempt, so treat those two second rejections as unverified. The code no longer reuses a closed pull request.
+- The code changed during the day as problems showed up (see the commit history).
+
 ## Run it
 
 Needs Node 24, Git, Tirion with a model key set through `tirion auth set`, and a local clone of the target repository with its dependencies installed.
