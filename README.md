@@ -92,3 +92,5 @@ MIT. See [LICENSE](LICENSE). The target project belongs to its own authors.
 ## How it was built 
  
 Claude wrote most of the crew code. Tirion refactored the triage rules and added their tests, and inside the crew it writes every fix and reviews it in a second session. Run the tests with npm test. 
+ 
+AI tools used besides Tirion: Claude for most of the crew code and the demo video, and Gemini 3.1 Flash-Lite as the model Tirion runs on. The overnight run log is in runs/overnight/shift.log. 

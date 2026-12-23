@@ -1,0 +1,223 @@
+2026-12-22T07:45:43.976Z new shift 2026-12-22T07-45-43-974Z
+2026-12-22T07:45:44.671Z Scout: 38 open issues, safe=5 careful=8 reject=25
+2026-12-22T07:45:54.955Z baseline on master@972fd2b: 187 passing, 0 failing, 0 pending
+2026-12-22T07:45:55.459Z skipping test/module-systems/_fixtures/global-scope.html: already has an open pull request https://github.com/KalyaniFulpagare/mustache.js/pull/2
+2026-12-22T07:45:55.460Z skipping test/module-systems/_fixtures/amd.html: already has an open pull request https://github.com/KalyaniFulpagare/mustache.js/pull/1
+2026-12-22T07:45:55.471Z queued 6 file(s), pacing one attempt every 78 minute(s) to stay inside free model quota
+2026-12-22T07:45:55.527Z [1] step prepare started
+2026-12-22T07:45:55.732Z [1] prepared branch chowkidar/12-22T07-45-1
+2026-12-22T07:45:55.736Z [1] step fix started
+2026-12-22T07:45:55.929Z [1] Tirion fixing test/_files/null_string.js (1 issue(s), attempt 1)
+2026-12-22T07:47:25.630Z [1] Tirion FAILED: outcome incomplete (exit 1) (session sess_4055c8572c11e6ce)
+2026-12-22T07:47:25.634Z [1] step test started
+2026-12-22T07:47:25.637Z [1] check: rejected - Tirion did not finish: outcome incomplete (exit 1)
+2026-12-22T07:47:25.640Z [1] step skeptic started
+2026-12-22T07:47:25.645Z [1] step deliver started
+2026-12-22T07:47:25.648Z [1] deliver: rejected, nothing committed
+2026-12-22T07:47:25.850Z [1] will retry once with the rejection reason as feedback
+2026-12-22T07:47:25.872Z waiting until 2026-12-22T09:05:25.853Z before the next attempt
+2026-12-22T08:02:25.956Z still waiting; 6 file(s) left
+2026-12-22T08:17:26.259Z still waiting; 6 file(s) left
+2026-12-22T08:32:26.600Z still waiting; 6 file(s) left
+2026-12-22T08:47:26.724Z still waiting; 6 file(s) left
+2026-12-22T09:02:26.733Z still waiting; 6 file(s) left
+2026-12-22T09:05:27.684Z [2] step prepare started
+2026-12-22T09:05:28.492Z [2] prepared branch chowkidar/12-22T07-45-2
+2026-12-22T09:05:28.516Z [2] step fix started
+2026-12-22T09:05:28.752Z [2] Tirion fixing mustache.js (3 issue(s), attempt 1)
+2026-12-22T09:06:45.002Z [2] Tirion completed (session sess_175334feb04bae95)
+2026-12-22T09:06:45.021Z [2] step test started
+2026-12-22T09:07:17.428Z [2] check: passed - 187 passing
+2026-12-22T09:07:17.432Z [2] step skeptic started
+2026-12-22T09:07:17.435Z [2] Skeptic reviewing mustache.js
+2026-12-22T09:08:33.119Z [2] Skeptic: FAIL - Skeptic session changed files, so the result cannot be trusted
+2026-12-22T09:08:33.162Z [2] step deliver started
+2026-12-22T09:08:33.164Z [2] deliver: rejected, nothing committed
+2026-12-22T09:08:33.411Z [2] will retry once with the rejection reason as feedback
+2026-12-22T09:08:33.543Z waiting until 2026-12-22T10:26:33.413Z before the next attempt
+2026-12-22T09:23:33.556Z still waiting; 6 file(s) left
+2026-12-22T09:38:33.877Z still waiting; 6 file(s) left
+2026-12-22T09:53:33.979Z still waiting; 6 file(s) left
+2026-12-22T10:08:33.994Z still waiting; 6 file(s) left
+2026-12-22T10:23:34.473Z still waiting; 6 file(s) left
+2026-12-22T10:26:33.710Z [3] step prepare started
+2026-12-22T10:26:34.164Z [3] prepared branch chowkidar/12-22T07-45-3
+2026-12-22T10:26:34.170Z [3] step fix started
+2026-12-22T10:26:34.442Z [3] Tirion fixing test/helper.js (2 issue(s), attempt 1)
+2026-12-22T10:27:45.638Z [3] Tirion FAILED: outcome incomplete (exit 1) (session sess_45a38388479e8078)
+2026-12-22T10:27:45.643Z [3] step test started
+2026-12-22T10:27:45.648Z [3] check: rejected - Tirion did not finish: outcome incomplete (exit 1)
+2026-12-22T10:27:45.653Z [3] step skeptic started
+2026-12-22T10:27:45.659Z [3] step deliver started
+2026-12-22T10:27:45.662Z [3] deliver: rejected, nothing committed
+2026-12-22T10:27:45.981Z [3] will retry once with the rejection reason as feedback
+2026-12-22T10:27:46.023Z waiting until 2026-12-22T11:45:45.984Z before the next attempt
+2026-12-22T10:42:46.123Z still waiting; 6 file(s) left
+2026-12-22T10:57:46.157Z still waiting; 6 file(s) left
+2026-12-22T11:12:46.289Z still waiting; 6 file(s) left
+2026-12-22T11:27:46.345Z still waiting; 6 file(s) left
+2026-12-22T11:42:46.355Z still waiting; 6 file(s) left
+2026-12-22T11:45:47.362Z [4] step prepare started
+2026-12-22T11:45:48.130Z [4] prepared branch chowkidar/12-22T07-45-4
+2026-12-22T11:45:48.133Z [4] step fix started
+2026-12-22T11:45:48.573Z [4] Tirion fixing test/parse-test.js (1 issue(s), attempt 1)
+2026-12-22T11:46:41.196Z [4] Tirion FAILED: outcome incomplete (exit 1) (session sess_9cb1aa8697ffa8ae)
+2026-12-22T11:46:41.199Z [4] step test started
+2026-12-22T11:46:41.203Z [4] check: rejected - Tirion did not finish: outcome incomplete (exit 1)
+2026-12-22T11:46:41.206Z [4] step skeptic started
+2026-12-22T11:46:41.211Z [4] step deliver started
+2026-12-22T11:46:41.213Z [4] deliver: rejected, nothing committed
+2026-12-22T11:46:41.414Z [4] will retry once with the rejection reason as feedback
+2026-12-22T11:46:41.513Z waiting until 2026-12-22T13:04:41.416Z before the next attempt
+2026-12-22T11:56:28.224Z RESUMING shift 2026-12-22T07-45-43-974Z
+2026-12-22T11:56:28.240Z waiting until 2026-12-22T13:04:41.416Z before the next attempt
+2026-12-22T12:11:28.250Z still waiting; 6 file(s) left
+2026-12-22T12:26:28.275Z still waiting; 6 file(s) left
+2026-12-22T12:41:28.286Z still waiting; 6 file(s) left
+2026-12-22T12:56:28.302Z still waiting; 6 file(s) left
+2026-12-22T13:04:41.683Z [5] step prepare started
+2026-12-22T13:04:42.006Z [5] prepared branch chowkidar/12-22T07-45-5
+2026-12-22T13:04:42.012Z [5] step fix started
+2026-12-22T13:04:42.253Z [5] Tirion fixing test/_files/falsy.js (1 issue(s), attempt 1)
+2026-12-22T13:04:53.513Z [5] Tirion completed (session sess_c394dd40ae584083)
+2026-12-22T13:04:53.519Z [5] step test started
+2026-12-22T13:05:11.961Z [5] check: passed - 187 passing
+2026-12-22T13:05:11.965Z [5] step skeptic started
+2026-12-22T13:05:12.005Z [5] Skeptic reviewing test/_files/falsy.js
+2026-12-22T13:05:18.896Z [5] Skeptic: PASS
+2026-12-22T13:05:18.900Z [5] step deliver started
+2026-12-22T13:05:25.208Z [5] pull request https://github.com/KalyaniFulpagare/mustache.js/pull/3, waiting for the SonarQube gate
+2026-12-22T13:05:57.023Z [5] deliver: rejected - SonarQube quality gate failed; pull request closed
+2026-12-22T13:05:57.036Z [5] will retry once with the rejection reason as feedback
+2026-12-22T13:05:57.061Z waiting until 2026-12-22T14:23:57.038Z before the next attempt
+2026-12-22T13:20:57.068Z still waiting; 6 file(s) left
+2026-12-22T13:35:57.071Z still waiting; 6 file(s) left
+2026-12-22T13:50:57.077Z still waiting; 6 file(s) left
+2026-12-22T14:05:57.083Z still waiting; 6 file(s) left
+2026-12-22T14:20:57.466Z still waiting; 6 file(s) left
+2026-12-22T14:23:57.451Z [6] step prepare started
+2026-12-22T14:23:58.058Z [6] prepared branch chowkidar/12-22T07-45-6
+2026-12-22T14:23:58.062Z [6] step fix started
+2026-12-22T14:23:58.280Z [6] Tirion fixing test/_files/falsy_array.js (1 issue(s), attempt 1)
+2026-12-22T14:24:22.949Z [6] Tirion completed (session sess_2b8b28c28c2a8cac)
+2026-12-22T14:24:22.952Z [6] step test started
+2026-12-22T14:24:40.824Z [6] check: passed - 187 passing
+2026-12-22T14:24:40.828Z [6] step skeptic started
+2026-12-22T14:24:40.831Z [6] Skeptic reviewing test/_files/falsy_array.js
+2026-12-22T14:24:52.900Z [6] Skeptic: PASS
+2026-12-22T14:24:52.904Z [6] step deliver started
+2026-12-22T14:24:59.449Z [6] pull request https://github.com/KalyaniFulpagare/mustache.js/pull/4, waiting for the SonarQube gate
+2026-12-22T14:25:31.144Z [6] deliver: rejected - SonarQube quality gate failed; pull request closed
+2026-12-22T14:25:31.152Z [6] will retry once with the rejection reason as feedback
+2026-12-22T14:25:31.296Z waiting until 2026-12-22T15:43:31.154Z before the next attempt
+2026-12-22T14:40:31.310Z still waiting; 6 file(s) left
+2026-12-22T14:55:31.320Z still waiting; 6 file(s) left
+2026-12-22T15:10:31.337Z still waiting; 6 file(s) left
+2026-12-22T15:25:31.343Z still waiting; 6 file(s) left
+2026-12-22T15:40:31.354Z still waiting; 6 file(s) left
+2026-12-22T15:43:31.192Z [1] step prepare started
+2026-12-22T15:43:31.695Z [1] prepared branch chowkidar/12-22T07-45-1
+2026-12-22T15:43:31.699Z [1] step fix started
+2026-12-22T15:43:31.930Z [1] Tirion fixing test/_files/null_string.js (1 issue(s), attempt 2)
+2026-12-22T15:43:45.589Z [1] Tirion completed (session sess_9bd68b085a7a2f19)
+2026-12-22T15:43:45.592Z [1] step test started
+2026-12-22T15:43:57.021Z [1] check: passed - 187 passing
+2026-12-22T15:43:57.025Z [1] step skeptic started
+2026-12-22T15:43:57.028Z [1] Skeptic reviewing test/_files/null_string.js
+2026-12-22T15:44:09.454Z [1] Skeptic: PASS
+2026-12-22T15:44:09.457Z [1] step deliver started
+2026-12-22T15:44:15.710Z [1] pull request https://github.com/KalyaniFulpagare/mustache.js/pull/5, waiting for the SonarQube gate
+2026-12-22T15:44:46.698Z [1] deliver: pr-passed - tests and SonarQube quality gate passed
+2026-12-22T15:44:46.730Z waiting until 2026-12-22T17:02:46.708Z before the next attempt
+2026-12-22T15:59:46.744Z still waiting; 5 file(s) left
+2026-12-22T16:14:46.758Z still waiting; 5 file(s) left
+2026-12-22T16:29:46.770Z still waiting; 5 file(s) left
+2026-12-22T16:44:46.771Z still waiting; 5 file(s) left
+2026-12-22T16:59:46.786Z still waiting; 5 file(s) left
+2026-12-22T17:02:44.884Z still waiting; 5 file(s) left
+2026-12-22T17:02:46.749Z [2] step prepare started
+2026-12-22T17:02:47.001Z [2] prepared branch chowkidar/12-22T07-45-2
+2026-12-22T17:02:47.007Z [2] step fix started
+2026-12-22T17:02:47.241Z [2] Tirion fixing mustache.js (3 issue(s), attempt 2)
+2026-12-22T17:03:14.106Z [2] Tirion completed (session sess_31500823ba179fea)
+2026-12-22T17:03:14.111Z [2] step test started
+2026-12-22T17:03:25.748Z [2] check: passed - 187 passing
+2026-12-22T17:03:25.752Z [2] step skeptic started
+2026-12-22T17:03:25.755Z [2] Skeptic reviewing mustache.js
+2026-12-22T17:03:38.161Z [2] Skeptic: FAIL - Skeptic: VERDICT: FAIL. The original regular expressions did not suffer from catastrophic backtracking because the `\s` token and the target characters (`=` or `}`) are disjoint sets, meaning the rege
+2026-12-22T17:03:38.165Z [2] step deliver started
+2026-12-22T17:03:38.166Z [2] deliver: rejected, nothing committed
+2026-12-22T17:03:38.420Z waiting until 2026-12-22T18:21:38.395Z before the next attempt
+2026-12-22T17:18:38.425Z still waiting; 4 file(s) left
+2026-12-22T17:33:38.436Z still waiting; 4 file(s) left
+2026-12-22T17:48:38.450Z still waiting; 4 file(s) left
+2026-12-22T18:03:38.463Z still waiting; 4 file(s) left
+2026-12-22T18:18:38.466Z still waiting; 4 file(s) left
+2026-12-22T18:21:38.522Z [3] step prepare started
+2026-12-22T18:21:38.872Z [3] prepared branch chowkidar/12-22T07-45-3
+2026-12-22T18:21:38.876Z [3] step fix started
+2026-12-22T18:21:39.046Z [3] Tirion fixing test/helper.js (2 issue(s), attempt 2)
+2026-12-22T18:21:53.096Z [3] Tirion completed (session sess_6701d5c8b2f070d6)
+2026-12-22T18:21:53.098Z [3] step test started
+2026-12-22T18:22:05.478Z [3] check: rejected - tests worse than baseline: 0 passing / 0 failing (baseline 187 / 0)
+2026-12-22T18:22:05.481Z [3] step skeptic started
+2026-12-22T18:22:05.486Z [3] step deliver started
+2026-12-22T18:22:05.488Z [3] deliver: rejected, nothing committed
+2026-12-22T18:22:05.781Z waiting until 2026-12-22T19:40:05.695Z before the next attempt
+2026-12-22T18:37:05.798Z still waiting; 3 file(s) left
+2026-12-22T18:52:06.176Z still waiting; 3 file(s) left
+2026-12-22T19:07:06.227Z still waiting; 3 file(s) left
+2026-12-22T19:22:06.251Z still waiting; 3 file(s) left
+2026-12-22T19:37:06.273Z still waiting; 3 file(s) left
+2026-12-22T19:40:05.875Z [4] step prepare started
+2026-12-22T19:40:06.276Z [4] prepared branch chowkidar/12-22T07-45-4
+2026-12-22T19:40:06.280Z [4] step fix started
+2026-12-22T19:40:06.515Z [4] Tirion fixing test/parse-test.js (1 issue(s), attempt 2)
+2026-12-22T19:40:26.053Z [4] Tirion completed (session sess_452eb14feaf4dc2c)
+2026-12-22T19:40:26.057Z [4] step test started
+2026-12-22T19:40:56.947Z [4] check: passed - 187 passing
+2026-12-22T19:40:56.971Z [4] step skeptic started
+2026-12-22T19:40:56.975Z [4] Skeptic reviewing test/parse-test.js
+2026-12-22T19:41:09.687Z [4] Skeptic: PASS
+2026-12-22T19:41:09.691Z [4] step deliver started
+2026-12-22T19:41:17.773Z [4] pull request https://github.com/KalyaniFulpagare/mustache.js/pull/6, waiting for the SonarQube gate
+2026-12-22T19:41:48.664Z [4] deliver: pr-passed - tests and SonarQube quality gate passed
+2026-12-22T19:41:48.837Z waiting until 2026-12-22T20:59:48.673Z before the next attempt
+2026-12-22T19:56:48.842Z still waiting; 2 file(s) left
+2026-12-22T20:11:48.851Z still waiting; 2 file(s) left
+2026-12-22T20:26:48.859Z still waiting; 2 file(s) left
+2026-12-22T20:41:48.866Z still waiting; 2 file(s) left
+2026-12-22T20:56:48.867Z still waiting; 2 file(s) left
+2026-12-22T20:59:48.685Z [5] step prepare started
+2026-12-22T20:59:49.266Z [5] prepared branch chowkidar/12-22T07-45-5
+2026-12-22T20:59:49.269Z [5] step fix started
+2026-12-22T20:59:49.484Z [5] Tirion fixing test/_files/falsy.js (1 issue(s), attempt 2)
+2026-12-22T21:00:13.044Z [5] Tirion completed (session sess_4aacd442192fa450)
+2026-12-22T21:00:13.047Z [5] step test started
+2026-12-22T21:00:24.907Z [5] check: passed - 187 passing
+2026-12-22T21:00:24.910Z [5] step skeptic started
+2026-12-22T21:00:24.913Z [5] Skeptic reviewing test/_files/falsy.js
+2026-12-22T21:00:54.114Z [5] Skeptic: PASS
+2026-12-22T21:00:54.118Z [5] step deliver started
+2026-12-22T21:00:58.657Z [5] pull request https://github.com/KalyaniFulpagare/mustache.js/pull/3, waiting for the SonarQube gate
+2026-12-22T21:01:00.083Z [5] deliver: rejected - SonarQube quality gate failed; pull request closed
+2026-12-22T21:01:00.111Z waiting until 2026-12-22T22:19:00.092Z before the next attempt
+2026-12-22T21:16:00.114Z still waiting; 1 file(s) left
+2026-12-22T21:31:00.120Z still waiting; 1 file(s) left
+2026-12-22T21:46:00.131Z still waiting; 1 file(s) left
+2026-12-22T22:01:00.148Z still waiting; 1 file(s) left
+2026-12-22T22:16:00.512Z still waiting; 1 file(s) left
+2026-12-22T22:19:00.464Z [6] step prepare started
+2026-12-22T22:19:00.829Z [6] prepared branch chowkidar/12-22T07-45-6
+2026-12-22T22:19:00.832Z [6] step fix started
+2026-12-22T22:19:01.053Z [6] Tirion fixing test/_files/falsy_array.js (1 issue(s), attempt 2)
+2026-12-22T22:19:17.545Z [6] Tirion completed (session sess_506aaf28e2be61ef)
+2026-12-22T22:19:17.548Z [6] step test started
+2026-12-22T22:19:43.972Z [6] check: passed - 187 passing
+2026-12-22T22:19:43.975Z [6] step skeptic started
+2026-12-22T22:19:44.008Z [6] Skeptic reviewing test/_files/falsy_array.js
+2026-12-22T22:19:55.451Z [6] Skeptic: PASS
+2026-12-22T22:19:55.454Z [6] step deliver started
+2026-12-22T22:20:00.218Z [6] pull request https://github.com/KalyaniFulpagare/mustache.js/pull/4, waiting for the SonarQube gate
+2026-12-22T22:20:01.328Z [6] deliver: rejected - SonarQube quality gate failed; pull request closed
+2026-12-22T22:20:02.434Z shift finished. Report: D:\chowkidar\runs\2026-12-22T07-45-43-974Z\report.md
